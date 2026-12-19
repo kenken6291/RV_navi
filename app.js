@@ -1,5 +1,5 @@
 /* ============================================================
- *  RV_navi  フロントエンド  app.js v1.2.1
+ *  RV_navi  フロントエンド  app.js v1.2.3
  *  GitHub Pages + Leaflet + GAS(Code.gs)
  *  読み込み順：config.js → auth.js → app.js（API通信・会員機能は auth.js）
  *  座標：API とのやり取りは [経度, 緯度]、Leaflet は [緯度, 経度]
@@ -7,7 +7,7 @@
 'use strict';
 
 window.RV_FILES = window.RV_FILES || {};
-window.RV_FILES.app = '1.2.2';
+window.RV_FILES.app = '1.2.3';
 
 const CONFIG = {
   // GAS の URL は config.js に書きます

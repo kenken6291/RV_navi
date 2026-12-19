@@ -1,16 +1,17 @@
 /* ============================================================
- *  RV_navi  会員認証・API通信  auth.js v1.2.1
+ *  RV_navi  会員認証・API通信  auth.js v1.2.3
  *  - 会員登録（メールに仮パスワード送信）
  *  - ログイン／ログアウト（5回失敗で15分ロックはサーバー側）
  *  - 初回ログイン時のパスワード変更（必須）
  *  - パスワードを忘れた場合の仮パスワード再発行
  *  - パスワードの表示／非表示
- *  - ニックネーム・パスワードの変更
+ *  - ニックネーム・パスワードの変更（パネル上部からも直接開ける）
+ *  - ログイン画面にバージョン表示
  * ============================================================ */
 'use strict';
 
 window.RV_FILES = window.RV_FILES || {};
-window.RV_FILES.auth = '1.2.1';
+window.RV_FILES.auth = '1.2.3';
 
 const AUTH_LS = { token: 'rvnavi_token', member: 'rvnavi_member' };
 
@@ -182,6 +183,8 @@ function showAuthMode(mode) {
   $a('auth-lead').textContent = lead;
   $a('auth-lead').hidden = !lead;
 
+  renderAuthVersion();
+
   $a('auth-close').hidden = Auth.forced;
   $a('auth-forced-logout').hidden = !Auth.forced;
   authMsg('');
@@ -221,6 +224,22 @@ function setPwVisible(btn, on) {
   btn.setAttribute('aria-label', on ? 'パスワードを隠す' : 'パスワードを表示');
 }
 
+/** ログイン画面の下にバージョンを表示（タップで各ファイルの版を確認） */
+function renderAuthVersion() {
+  const el = $a('auth-ver');
+  if (!el) return;
+  const f = window.RV_FILES || {};
+  el.textContent = 'RV_navi v' + (window.RV_EXPECT || f.auth || '');
+  el.title = `auth.js ${f.auth || '不明'} / app.js ${f.app || '不明'} / nav.js ${f.nav || '不明'} / track.js ${f.track || '不明'}`;
+}
+
+/** パスワード変更画面を開く（ログイン中のみ） */
+function openChangePassword() {
+  if (!(Auth.token && Auth.member)) { openAuth('login'); return; }
+  if (Auth.member.mustChange) { openAuth('change', true); return; }
+  openAuth('change', false);
+}
+
 function renderAccountButton() {
   const on = !!(Auth.token && Auth.member);
   const b = $a('btn-account');
@@ -237,6 +256,8 @@ function renderAccountButton() {
     name.setAttribute('aria-label', on ? `${Auth.member.nickname}さんのアカウント設定` : 'ログイン');
     $a('acct-bar-login').hidden = on;
     $a('acct-bar-logout').hidden = !on;
+    const pw = $a('acct-bar-pw');
+    if (pw) pw.hidden = !on;
   }
 }
 
@@ -402,6 +423,7 @@ function bindAuthUI() {
   $a('acct-bar-logout').onclick = confirmLogout;
   $a('acct-bar-login').onclick = () => openAuth('login');
   $a('acct-change-pw').onclick = () => { Auth.forced = false; showAuthMode('change'); };
+  if ($a('acct-bar-pw')) $a('acct-bar-pw').onclick = openChangePassword;
 
   // Esc キーで閉じるのを、仮パスワード変更中だけ止める
   $a('dlg-auth').addEventListener('cancel', e => { if (Auth.forced) e.preventDefault(); });
@@ -445,5 +467,5 @@ async function initAuth(handlers) {
 
 // app.js の読み込みに失敗しても、ログイン画面だけは開けるようにする
 document.addEventListener('DOMContentLoaded', () => {
-  try { bindAuthUI(); renderAccountButton(); } catch (e) { console.error(e); }
+  try { bindAuthUI(); renderAccountButton(); renderAuthVersion(); } catch (e) { console.error(e); }
 });

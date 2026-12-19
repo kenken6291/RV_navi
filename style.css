@@ -1,11 +1,11 @@
 /* ============================================================
-   RV_navi  style.css v1.2.1
+   RV_navi  style.css v1.2.3
    デザインの軸：日本の道路標識（案内標識の青・規制標識の赤丸・警戒標識の黄ひし形）
    フォント：BIZ UDPゴシック（Windows標準）→ ヒラギノ → Noto（外部フォント読み込みなし）
    ============================================================ */
 
 :root {
-  --rv-css: 1.2.1;
+  --rv-css: 1.2.3;
   --sign-blue: #1d4f9c;
   --hw-green: #0e6b48;
   --warn: #f3c300;
@@ -530,6 +530,8 @@ a { color: var(--sign-blue); }
 .acct-bar-name.is-in { color: var(--ink); background: var(--soft); }
 .acct-bar-name.is-in::before { content: "●"; color: var(--hw-green); margin-right: 6px; font-size: .75rem; }
 .acct-bar .btn-sm { flex: none; }
+#acct-bar-pw, #acct-bar-logout { white-space: nowrap; padding: 0 10px; font-size: .84rem; }
+.acct-bar-name { flex-basis: 0; }
 
 /* ---------- 会員認証 ---------- */
 .fab.is-in { background: var(--sign-blue); color: #fff; }
@@ -560,6 +562,7 @@ a { color: var(--sign-blue); }
 .auth-msg.is-ok { background: #e2f3eb; color: #0b5a3c; }
 .dark .auth-msg.is-err { background: #4a1f26; color: #ffc2cb; }
 .dark .auth-msg.is-ok { background: #173a2c; color: #b4ebd0; }
+.auth-ver { margin: 12px 0 0; text-align: center; font-size: .78rem; color: var(--muted); letter-spacing: .04em; cursor: default; }
 
 .consent { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--soft); font-size: .86rem; }
 .consent-title { font-weight: 700; }
